@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Analyst | Churn Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <h1>AI Data Analyst</h1>
+            </div>
+            <p>Speak to your database natively and predict customer retention via Machine Learning.</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Left Side: Churn ML Predictor -->
+            <div class="panel churn-panel">
+                <h2>Customer Retention ML Predictor</h2>
+                <div class="form-group">
+                    <label>Customer Age</label>
+                    <input type="number" id="age" value="35">
+                </div>
+                <div class="form-group">
+                    <label>Tenure (Months)</label>
+                    <input type="number" id="tenure" value="12">
+                </div>
+                <div class="form-group">
+                    <label>Current Balance ($)</label>
+                    <input type="number" id="balance" value="1500">
+                </div>
+                <div class="form-group">
+                    <label>Recent Support Calls</label>
+                    <input type="number" id="calls" value="2">
+                </div>
+                <button class="btn accent" onclick="predictChurn()">Predict Churn Risk</button>
+                <div id="churnResult" class="result hidden"></div>
+            </div>
+
+            <!-- Right Side: Natural Language SQL Agent -->
+            <div class="panel sql-panel">
+                <h2>Natural Language Database Query</h2>
+                <p class="subtitle">Powered by Llama3 via Groq</p>
+
+                <div class="chat-input-area">
+                    <input type="text" id="queryInput" placeholder="e.g. How many users have above 3000 balance?">
+                    <button class="btn primary" onclick="runQuery()">Generate Insight</button>
+                </div>
+
+                <div id="queryResultBox" class="query-results hidden">
+                    <h3>Generated SQL</h3>
+                    <code id="sqlCodeContainer"></code>
+                    <h3>Agent Response</h3>
+                    <p id="agentExplanation"></p>
+                    <h3>Data Output</h3>
+                    <div class="table-container">
+                        <table id="dataTable">
+                            <thead>
+                                <tr id="tableHead"></tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
